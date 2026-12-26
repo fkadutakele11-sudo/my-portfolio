@@ -4,6 +4,7 @@ const path = require("path");
 require("dotenv").config();
 
 const pool = require("./config/db");
+const initDb = require("./config/initDb");
 const authRoutes = require("./routes/authRoutes");
 const profileRoutes = require("./routes/profileRoutes");
 const skillRoutes = require("./routes/skillRoutes");
@@ -50,7 +51,7 @@ app.use("/api/projects", projectRoutes);
 app.use("/api/services", serviceRoutes);
 app.use("/api/messages", contactRoutes);
 
-// Error handler (ለምሳሌ የተሳሳተ ፋይል ሲጫን)
+// Error handler
 app.use((err, req, res, next) => {
   res.status(400).json({ message: err.message || "Something went wrong." });
 });
@@ -59,4 +60,5 @@ const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {
   console.log(`Server is running on http://localhost:${PORT}`);
+  initDb();
 });
