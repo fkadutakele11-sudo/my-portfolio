@@ -1,152 +1,126 @@
-import { useState, useEffect, useRef } from "react";
+import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
-import { Menu, X, Code2, Shield } from "lucide-react";
-
-function VerticalDotsIcon() {
-  return (
-    <svg viewBox="0 0 24 24" className="w-5 h-5 fill-current" aria-hidden="true">
-      <circle cx="12" cy="5" r="2" />
-      <circle cx="12" cy="12" r="2" />
-      <circle cx="12" cy="19" r="2" />
-    </svg>
-  );
-}
+import {
+  Home,
+  User,
+  Cpu,
+  GraduationCap,
+  FolderGit2,
+  Briefcase,
+  Award,
+  Mail,
+  Shield,
+  Code2,
+  Menu,
+  X,
+} from "lucide-react";
 
 export default function Navbar() {
-  const [isOpen, setIsOpen] = useState(false);
-  const [moreOpen, setMoreOpen] = useState(false);
-  const dropdownRef = useRef(null);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
-  const mainLinks = [
-    { name: "Home", path: "/" },
-    { name: "About", path: "/about" },
-    { name: "Projects", path: "/projects" },
-    { name: "Contact", path: "/contact" },
+  const navLinks = [
+    { name: "Home", path: "/", icon: Home },
+    { name: "About", path: "/about", icon: User },
+    { name: "Skills", path: "/skills", icon: Cpu },
+    { name: "Education", path: "/education", icon: GraduationCap },
+    { name: "Projects", path: "/projects", icon: FolderGit2 },
+    { name: "Services", path: "/services", icon: Briefcase },
+    { name: "Certificates", path: "/certificates", icon: Award },
+    { name: "Contact", path: "/contact", icon: Mail },
   ];
-
-  const moreLinks = [
-    { name: "Skills", path: "/skills" },
-    { name: "Education", path: "/education" },
-    { name: "Services", path: "/services" },
-    { name: "Certificates", path: "/certificates" },
-  ];
-
-  // ከ ⋮ ሳጥኑ ውጭ ሲነካ በራሱ እንዲዘጋ
-  useEffect(() => {
-    const handleClickOutside = (e) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
-        setMoreOpen(false);
-      }
-    };
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
 
   const linkClass = ({ isActive }) =>
-    `text-base font-semibold transition-colors duration-200 ${
-      isActive ? "text-cyan-400" : "text-slate-200 hover:text-cyan-400"
+    `flex items-center gap-3 px-4 py-2.5 rounded-xl text-base font-semibold transition-all duration-200 ${
+      isActive
+        ? "bg-cyan-500/15 text-cyan-400 border border-cyan-500/30"
+        : "text-slate-200 hover:bg-slate-900 hover:text-cyan-400 border border-transparent"
     }`;
 
   return (
-    <nav className="sticky top-0 z-50 bg-slate-950/90 backdrop-blur-md border-b border-slate-800">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          {/* Logo */}
-          <Link to="/" className="flex items-center gap-2 text-white font-bold text-2xl">
-            <Code2 className="w-7 h-7 text-cyan-400" />
-            <span className="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
-              Portfolio
-            </span>
-          </Link>
-
-          {/* Desktop Links */}
-          <div className="hidden md:flex items-center gap-7">
-            {mainLinks.map((link) => (
-              <NavLink key={link.path} to={link.path} className={linkClass}>
-                {link.name}
-              </NavLink>
-            ))}
-
-            {/* ⋮ More Dropdown */}
-            <div className="relative" ref={dropdownRef}>
-              <button
-                onClick={() => setMoreOpen(!moreOpen)}
-                className="flex items-center justify-center p-2 rounded-lg text-slate-200 hover:text-cyan-400 hover:bg-slate-800/80 transition"
-                aria-label="More menu"
-                title="More pages"
-              >
-                <VerticalDotsIcon />
-              </button>
-
-              {moreOpen && (
-                <div className="absolute right-0 mt-2 w-48 bg-slate-900 border border-slate-700 rounded-xl shadow-2xl py-2 z-50">
-                  {moreLinks.map((link) => (
-                    <NavLink
-                      key={link.path}
-                      to={link.path}
-                      onClick={() => setMoreOpen(false)}
-                      className={({ isActive }) =>
-                        `block px-4 py-2.5 text-base font-medium transition ${
-                          isActive
-                            ? "text-cyan-400 bg-slate-800/60"
-                            : "text-slate-200 hover:text-cyan-400 hover:bg-slate-800/60"
-                        }`
-                      }
-                    >
-                      {link.name}
-                    </NavLink>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            <Link
-              to="/admin/login"
-              className="flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-base font-semibold border border-slate-700 transition"
-            >
-              <Shield className="w-4 h-4 text-cyan-400" />
-              Admin
-            </Link>
-          </div>
-
-          {/* Mobile Menu Button */}
-          <button
-            onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden text-slate-300 hover:text-white p-2"
-            aria-label="Toggle Menu"
-          >
-            {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
-        </div>
+    <>
+      {/* Mobile Top Bar (በስልክ ስክሪን ብቻ የሚታይ) */}
+      <div className="md:hidden sticky top-0 z-40 flex items-center justify-between px-4 h-16 bg-slate-950/95 backdrop-blur-md border-b border-slate-800">
+        <Link to="/" className="flex items-center gap-2 text-white font-bold text-xl">
+          <Code2 className="w-7 h-7 text-cyan-400" />
+          <span className="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
+            Portfolio
+          </span>
+        </Link>
+        <button
+          onClick={() => setMobileOpen(!mobileOpen)}
+          className="text-slate-200 hover:text-white p-2 rounded-lg bg-slate-900 border border-slate-800"
+          aria-label="Toggle Menu"
+        >
+          {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+        </button>
       </div>
 
-      {/* Mobile Dropdown */}
-      {isOpen && (
-        <div className="md:hidden bg-slate-900 border-b border-slate-800 px-4 py-4 space-y-2.5">
-          {[...mainLinks, ...moreLinks].map((link) => (
-            <NavLink
-              key={link.path}
-              to={link.path}
-              onClick={() => setIsOpen(false)}
-              className={({ isActive }) =>
-                `block py-1.5 text-base font-semibold ${
-                  isActive ? "text-cyan-400" : "text-slate-200 hover:text-cyan-400"
-                }`
-              }
+      {/* Mobile Backdrop */}
+      {mobileOpen && (
+        <div
+          onClick={() => setMobileOpen(false)}
+          className="md:hidden fixed inset-0 bg-black/60 z-40"
+        />
+      )}
+
+      {/* Left Sidebar (በኮምፒውተር ሁልጊዜ የሚታይ፣ በስልክ ሜኑ ሲነካ የሚመጣ) */}
+      <aside
+        className={`fixed md:sticky top-0 left-0 z-50 h-screen w-64 flex-shrink-0 bg-slate-950 border-r border-slate-800 flex flex-col justify-between p-5 transition-transform duration-300 ${
+          mobileOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"
+        }`}
+      >
+        <div>
+          {/* Logo */}
+          <div className="flex items-center justify-between mb-8 px-2">
+            <Link
+              to="/"
+              onClick={() => setMobileOpen(false)}
+              className="flex items-center gap-2.5 text-white font-bold text-2xl"
             >
-              {link.name}
-            </NavLink>
-          ))}
+              <Code2 className="w-8 h-8 text-cyan-400" />
+              <span className="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
+                Portfolio
+              </span>
+            </Link>
+            <button
+              onClick={() => setMobileOpen(false)}
+              className="md:hidden text-slate-400 hover:text-white p-1"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
+
+          {/* All Navigation Links */}
+          <nav className="space-y-1.5">
+            {navLinks.map((link) => {
+              const Icon = link.icon;
+              return (
+                <NavLink
+                  key={link.path}
+                  to={link.path}
+                  onClick={() => setMobileOpen(false)}
+                  className={linkClass}
+                >
+                  <Icon className="w-5 h-5 flex-shrink-0" />
+                  <span>{link.name}</span>
+                </NavLink>
+              );
+            })}
+          </nav>
+        </div>
+
+        {/* Admin Button at Bottom of Sidebar */}
+        <div className="pt-4 border-t border-slate-800">
           <Link
             to="/admin/login"
-            onClick={() => setIsOpen(false)}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-800 text-white text-base font-semibold border border-slate-700 mt-2"
+            onClick={() => setMobileOpen(false)}
+            className="flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-base font-semibold border border-slate-700 transition"
           >
-            <Shield className="w-4 h-4 text-cyan-400" />
-            Admin Login
+            <Shield className="w-5 h-5 text-cyan-400" />
+            <span>Admin</span>
           </Link>
         </div>
-      )}
-    </nav>
+      </aside>
+    </>
   );
 }
