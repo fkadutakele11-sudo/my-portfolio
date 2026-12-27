@@ -7,7 +7,6 @@ const api = axios.create({
   baseURL: `${API_BASE_URL}/api`,
 });
 
-// Admin token ካለ በራሱ ወደ Header ይጨምራል
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem("token");
   if (token) {
@@ -18,7 +17,9 @@ api.interceptors.request.use((config) => {
 
 export const getFileUrl = (filePath) => {
   if (!filePath) return null;
-  if (filePath.startsWith("http")) return filePath;
+  if (filePath.startsWith("http") || filePath.startsWith("/images/")) {
+    return filePath;
+  }
   return `${API_BASE_URL}${filePath}`;
 };
 

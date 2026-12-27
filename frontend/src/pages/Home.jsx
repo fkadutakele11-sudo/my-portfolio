@@ -9,6 +9,7 @@ export default function Home() {
   const [projects, setProjects] = useState([]);
   const [services, setServices] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [imgError, setImgError] = useState(false);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -37,6 +38,14 @@ export default function Home() {
       </div>
     );
   }
+
+  const imageSrc = profile.profile_image
+    ? getFileUrl(profile.profile_image)
+    : "/images/profile.jpg";
+
+  const cvHref = profile.cv_file
+    ? `${API_BASE_URL}/api/profile/download-cv`
+    : "/images/cv.pdf";
 
   return (
     <div>
@@ -87,23 +96,14 @@ export default function Home() {
                   GitHub
                 </a>
               )}
-              {profile.cv_file ? (
-                <a
-                  href={`${API_BASE_URL}/api/profile/download-cv`}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-cyan-400 font-semibold border border-cyan-500/30 transition"
-                >
-                  <Download className="w-4 h-4" />
-                  Download CV
-                </a>
-              ) : (
-                <button
-                  onClick={() => alert("CV has not been uploaded yet. Upload it from Admin Dashboard!")}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 font-semibold border border-slate-700 transition"
-                >
-                  <Download className="w-4 h-4" />
-                  Download CV
-                </button>
-              )}
+              <a
+                href={cvHref}
+                download="Fekadu_Takele_CV.pdf"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-cyan-400 font-semibold border border-cyan-500/30 transition"
+              >
+                <Download className="w-4 h-4" />
+                Download CV
+              </a>
             </div>
           </div>
 
@@ -111,10 +111,11 @@ export default function Home() {
           <div className="flex-shrink-0">
             <div className="w-56 h-56 sm:w-72 sm:h-72 rounded-full p-1.5 bg-gradient-to-tr from-cyan-400 to-blue-600 shadow-2xl shadow-cyan-500/20">
               <div className="w-full h-full rounded-full overflow-hidden bg-slate-900 flex items-center justify-center">
-                {profile.profile_image ? (
+                {!imgError ? (
                   <img
-                    src={getFileUrl(profile.profile_image)}
-                    alt={profile.full_name}
+                    src={imageSrc}
+                    alt={profile.full_name || "Profile"}
+                    onError={() => setImgError(true)}
                     className="w-full h-full object-cover"
                   />
                 ) : (

@@ -5,11 +5,20 @@ import api, { API_BASE_URL, getFileUrl } from "../services/api";
 export default function About() {
   const [profile, setProfile] = useState({});
   const [education, setEducation] = useState([]);
+  const [imgError, setImgError] = useState(false);
 
   useEffect(() => {
     api.get("/profile").then((res) => setProfile(res.data || {})).catch(console.error);
     api.get("/education").then((res) => setEducation(res.data || [])).catch(console.error);
   }, []);
+
+  const imageSrc = profile.profile_image
+    ? getFileUrl(profile.profile_image)
+    : "/images/profile.jpg";
+
+  const cvHref = profile.cv_file
+    ? `${API_BASE_URL}/api/profile/download-cv`
+    : "/images/cv.pdf";
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
@@ -20,10 +29,11 @@ export default function About() {
         {/* Left Card */}
         <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 text-center">
           <div className="w-36 h-36 mx-auto rounded-full overflow-hidden bg-slate-800 border-2 border-cyan-500/40 flex items-center justify-center mb-4">
-            {profile.profile_image ? (
+            {!imgError ? (
               <img
-                src={getFileUrl(profile.profile_image)}
-                alt={profile.full_name}
+                src={imageSrc}
+                alt={profile.full_name || "Profile"}
+                onError={() => setImgError(true)}
                 className="w-full h-full object-cover"
               />
             ) : (
@@ -54,15 +64,14 @@ export default function About() {
             )}
           </div>
 
-          {profile.cv_file && (
-            <a
-              href={`${API_BASE_URL}/api/profile/download-cv`}
-              className="mt-6 w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold text-sm transition"
-            >
-              <Download className="w-4 h-4" />
-              Download CV
-            </a>
-          )}
+          <a
+            href={cvHref}
+            download="Fekadu_Takele_CV.pdf"
+            className="mt-6 w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold text-sm transition"
+          >
+            <Download className="w-4 h-4" />
+            Download CV
+          </a>
         </div>
 
         {/* Right Content */}
