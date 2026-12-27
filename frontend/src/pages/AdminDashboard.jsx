@@ -6,6 +6,7 @@ import {
   GraduationCap,
   FolderGit2,
   Briefcase,
+  Award,
   Mail,
   LogOut,
   KeyRound,
@@ -16,6 +17,7 @@ import SkillsManager from "../components/admin/SkillsManager";
 import EducationManager from "../components/admin/EducationManager";
 import ProjectsManager from "../components/admin/ProjectsManager";
 import ServicesManager from "../components/admin/ServicesManager";
+import CertificatesManager from "../components/admin/CertificatesManager";
 import MessagesManager from "../components/admin/MessagesManager";
 import PasswordManager from "../components/admin/PasswordManager";
 
@@ -70,13 +72,13 @@ export default function AdminDashboard() {
     { id: "education", label: "Education", icon: GraduationCap },
     { id: "projects", label: "Projects", icon: FolderGit2 },
     { id: "services", label: "Services", icon: Briefcase },
+    { id: "certificates", label: "Certificates", icon: Award },
     { id: "messages", label: "Messages", icon: Mail },
     { id: "security", label: "Security", icon: KeyRound },
   ];
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-      {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
         <div>
           <h1 className="text-3xl font-bold text-white">Admin Dashboard</h1>
@@ -91,7 +93,6 @@ export default function AdminDashboard() {
         </button>
       </div>
 
-      {/* Overview Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
         <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5">
           <p className="text-slate-400 text-sm">Total Projects</p>
@@ -111,7 +112,6 @@ export default function AdminDashboard() {
         </div>
       </div>
 
-      {/* Navigation Tabs */}
       <div className="flex flex-wrap gap-2 mb-6">
         {tabs.map((tab) => {
           const Icon = tab.icon;
@@ -133,13 +133,13 @@ export default function AdminDashboard() {
         })}
       </div>
 
-      {/* Active Manager Panel */}
       <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 sm:p-8">
         {activeTab === "profile" && <ProfileManager />}
         {activeTab === "skills" && <SkillsManager onUpdate={fetchStats} />}
         {activeTab === "education" && <EducationManager onUpdate={fetchStats} />}
         {activeTab === "projects" && <ProjectsManager onUpdate={fetchStats} />}
         {activeTab === "services" && <ServicesManager />}
+        {activeTab === "certificates" && <CertificatesManager />}
         {activeTab === "messages" && <MessagesManager onUpdate={fetchStats} />}
         {activeTab === "security" && <PasswordManager />}
       </div>

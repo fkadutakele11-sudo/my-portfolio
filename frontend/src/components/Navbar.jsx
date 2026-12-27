@@ -12,21 +12,19 @@ export default function Navbar() {
     { name: "Education", path: "/education" },
     { name: "Projects", path: "/projects" },
     { name: "Services", path: "/services" },
+    { name: "Certificates", path: "/certificates" },
     { name: "Contact", path: "/contact" },
   ];
 
   const linkClass = ({ isActive }) =>
     `text-sm font-medium transition-colors duration-200 ${
-      isActive
-        ? "text-cyan-400"
-        : "text-slate-300 hover:text-cyan-400"
+      isActive ? "text-cyan-400" : "text-slate-300 hover:text-cyan-400"
     }`;
 
   return (
     <nav className="sticky top-0 z-50 bg-slate-950/90 backdrop-blur-md border-b border-slate-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
-          {/* Logo */}
           <Link to="/" className="flex items-center gap-2 text-white font-bold text-xl">
             <Code2 className="w-7 h-7 text-cyan-400" />
             <span className="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
@@ -34,8 +32,7 @@ export default function Navbar() {
             </span>
           </Link>
 
-          {/* Desktop Links */}
-          <div className="hidden md:flex items-center gap-6">
+          <div className="hidden md:flex items-center gap-5">
             {navLinks.map((link) => (
               <NavLink key={link.path} to={link.path} className={linkClass}>
                 {link.name}
@@ -50,7 +47,6 @@ export default function Navbar() {
             </Link>
           </div>
 
-          {/* Mobile Menu Button */}
           <button
             onClick={() => setIsOpen(!isOpen)}
             className="md:hidden text-slate-300 hover:text-white p-2"
@@ -61,7 +57,6 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Dropdown */}
       {isOpen && (
         <div className="md:hidden bg-slate-900 border-b border-slate-800 px-4 py-4 space-y-3">
           {navLinks.map((link) => (
