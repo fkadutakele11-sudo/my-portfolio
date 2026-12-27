@@ -95,6 +95,17 @@ async function initDb() {
       )
     `);
 
+    await pool.query(`
+      CREATE TABLE IF NOT EXISTS testimonials (
+        id INT AUTO_INCREMENT PRIMARY KEY,
+        author_name VARCHAR(150) NOT NULL,
+        role_or_company VARCHAR(150),
+        quote TEXT NOT NULL,
+        rating INT DEFAULT 5,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      )
+    `);
+
     // Seed Admin if empty
     const [admins] = await pool.query("SELECT id FROM admins LIMIT 1");
     if (admins.length === 0) {

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, NavLink } from "react-router-dom";
 import {
   Home,
@@ -13,10 +13,27 @@ import {
   Code2,
   Menu,
   X,
+  Sun,
+  Moon,
 } from "lucide-react";
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [theme, setTheme] = useState(() => localStorage.getItem("theme") || "dark");
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (theme === "light") {
+      root.classList.add("light-theme");
+    } else {
+      root.classList.remove("light-theme");
+    }
+    localStorage.setItem("theme", theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === "dark" ? "light" : "dark"));
+  };
 
   const navLinks = [
     { name: "Home", path: "/", icon: Home },
@@ -38,7 +55,7 @@ export default function Navbar() {
 
   return (
     <>
-      {/* Mobile Top Bar (በስልክ ስክሪን ብቻ የሚታይ) */}
+      {/* Mobile Top Bar */}
       <div className="md:hidden sticky top-0 z-40 flex items-center justify-between px-4 h-16 bg-slate-950/95 backdrop-blur-md border-b border-slate-800">
         <Link to="/" className="flex items-center gap-2 text-white font-bold text-xl">
           <Code2 className="w-7 h-7 text-cyan-400" />
@@ -46,13 +63,22 @@ export default function Navbar() {
             Portfolio
           </span>
         </Link>
-        <button
-          onClick={() => setMobileOpen(!mobileOpen)}
-          className="text-slate-200 hover:text-white p-2 rounded-lg bg-slate-900 border border-slate-800"
-          aria-label="Toggle Menu"
-        >
-          {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            onClick={toggleTheme}
+            className="text-slate-200 hover:text-cyan-400 p-2 rounded-lg bg-slate-900 border border-slate-800"
+            aria-label="Toggle Theme"
+          >
+            {theme === "dark" ? <Sun className="w-5 h-5 text-amber-400" /> : <Moon className="w-5 h-5 text-cyan-400" />}
+          </button>
+          <button
+            onClick={() => setMobileOpen(!mobileOpen)}
+            className="text-slate-200 hover:text-white p-2 rounded-lg bg-slate-900 border border-slate-800"
+            aria-label="Toggle Menu"
+          >
+            {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile Backdrop */}
@@ -63,7 +89,7 @@ export default function Navbar() {
         />
       )}
 
-      {/* Left Sidebar (በኮምፒውተር ሁልጊዜ የሚታይ፣ በስልክ ሜኑ ሲነካ የሚመጣ) */}
+      {/* Left Sidebar */}
       <aside
         className={`fixed md:sticky top-0 left-0 z-50 h-screen w-64 flex-shrink-0 bg-slate-950 border-r border-slate-800 flex flex-col justify-between p-5 transition-transform duration-300 ${
           mobileOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"
@@ -109,8 +135,25 @@ export default function Navbar() {
           </nav>
         </div>
 
-        {/* Admin Button at Bottom of Sidebar */}
-        <div className="pt-4 border-t border-slate-800">
+        {/* Bottom Controls: Theme Toggle + Admin */}
+        <div className="pt-4 border-t border-slate-800 space-y-2.5">
+          <button
+            onClick={toggleTheme}
+            className="flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 text-sm font-semibold border border-slate-800 transition"
+          >
+            {theme === "dark" ? (
+              <>
+                <Sun className="w-4 h-4 text-amber-400" />
+                <span>Light Mode</span>
+              </>
+            ) : (
+              <>
+                <Moon className="w-4 h-4 text-cyan-400" />
+                <span>Dark Mode</span>
+              </>
+            )}
+          </button>
+
           <Link
             to="/admin/login"
             onClick={() => setMobileOpen(false)}

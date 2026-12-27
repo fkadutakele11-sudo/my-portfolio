@@ -7,6 +7,7 @@ import {
   FolderGit2,
   Briefcase,
   Award,
+  Star,
   Mail,
   LogOut,
   KeyRound,
@@ -18,6 +19,7 @@ import EducationManager from "../components/admin/EducationManager";
 import ProjectsManager from "../components/admin/ProjectsManager";
 import ServicesManager from "../components/admin/ServicesManager";
 import CertificatesManager from "../components/admin/CertificatesManager";
+import TestimonialsManager from "../components/admin/TestimonialsManager";
 import MessagesManager from "../components/admin/MessagesManager";
 import PasswordManager from "../components/admin/PasswordManager";
 
@@ -73,6 +75,7 @@ export default function AdminDashboard() {
     { id: "projects", label: "Projects", icon: FolderGit2 },
     { id: "services", label: "Services", icon: Briefcase },
     { id: "certificates", label: "Certificates", icon: Award },
+    { id: "testimonials", label: "Testimonials", icon: Star },
     { id: "messages", label: "Messages", icon: Mail },
     { id: "security", label: "Security", icon: KeyRound },
   ];
@@ -140,6 +143,7 @@ export default function AdminDashboard() {
         {activeTab === "projects" && <ProjectsManager onUpdate={fetchStats} />}
         {activeTab === "services" && <ServicesManager />}
         {activeTab === "certificates" && <CertificatesManager />}
+        {activeTab === "testimonials" && <TestimonialsManager />}
         {activeTab === "messages" && <MessagesManager onUpdate={fetchStats} />}
         {activeTab === "security" && <PasswordManager />}
       </div>

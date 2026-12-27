@@ -13,6 +13,7 @@ const projectRoutes = require("./routes/projectRoutes");
 const serviceRoutes = require("./routes/serviceRoutes");
 const contactRoutes = require("./routes/contactRoutes");
 const certificateRoutes = require("./routes/certificateRoutes");
+const testimonialRoutes = require("./routes/testimonialRoutes");
 
 const app = express();
 
@@ -52,6 +53,7 @@ app.use("/api/projects", projectRoutes);
 app.use("/api/services", serviceRoutes);
 app.use("/api/messages", contactRoutes);
 app.use("/api/certificates", certificateRoutes);
+app.use("/api/testimonials", testimonialRoutes);
 
 // Error handler
 app.use((err, req, res, next) => {
