@@ -20,7 +20,7 @@ import ProjectCard from "../components/ProjectCard";
 const ROLES = [
   "Full-Stack Web Developer",
   "AI & Data Science Certified",
-  "Android Developer",
+  "Android Developer Fundamentals & Programming Fundamentals Certified",
   "Research & Data Specialist",
 ];
 
@@ -118,8 +118,8 @@ export default function Home() {
               </span>
             </h1>
 
-            <div className="h-9 mb-5 flex items-center justify-center lg:justify-start">
-              <h2 className="text-xl sm:text-2xl font-bold text-cyan-300">
+            <div className="min-h-[3.5rem] mb-4 flex items-center justify-center lg:justify-start">
+              <h2 className="text-xl sm:text-2xl font-bold text-cyan-300 leading-snug">
                 {typedText}
                 <span className="inline-block w-0.5 h-6 bg-cyan-400 ml-1 animate-pulse align-middle"></span>
               </h2>
