@@ -83,6 +83,18 @@ async function initDb() {
       )
     `);
 
+    await pool.query(`
+      CREATE TABLE IF NOT EXISTS certificates (
+        id INT AUTO_INCREMENT PRIMARY KEY,
+        title VARCHAR(150) NOT NULL,
+        issuer VARCHAR(150) NOT NULL,
+        issue_date VARCHAR(50),
+        credential_url VARCHAR(255),
+        description TEXT,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      )
+    `);
+
     // Seed Admin if empty
     const [admins] = await pool.query("SELECT id FROM admins LIMIT 1");
     if (admins.length === 0) {
